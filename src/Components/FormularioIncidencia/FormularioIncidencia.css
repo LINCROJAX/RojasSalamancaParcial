@@ -1,0 +1,5 @@
+.formulario-incidencia label { display: block; margin: 8px 0; }
+.formulario-incidencia input,
+.formulario-incidencia select,
+.formulario-incidencia textarea { display: block; width: 100%; padding: 4px; }
+.formulario-incidencia button { padding: 6px 12px; cursor: pointer; }

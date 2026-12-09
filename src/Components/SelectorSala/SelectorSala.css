@@ -1,0 +1,4 @@
+.selector-sala ul { list-style: none; }
+.selector-sala li { margin: 4px 0; }
+.selector-sala button { width: 100%; text-align: left; padding: 6px; cursor: pointer; }
+.selector-sala button.activa { background: #ddd; }
