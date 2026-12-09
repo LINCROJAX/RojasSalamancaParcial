@@ -1,5 +1,81 @@
-.formulario-incidencia label { display: block; margin: 8px 0; }
-.formulario-incidencia input,
-.formulario-incidencia select,
-.formulario-incidencia textarea { display: block; width: 100%; padding: 4px; }
-.formulario-incidencia button { padding: 6px 12px; cursor: pointer; }
+.formulario-incidencia {
+  padding: 26px 24px 24px;
+  border: 1px solid var(--linea);
+  border-left: 3px solid var(--oxido);
+  background: var(--panel);
+}
+
+.formulario-incidencia > label { display: block; margin-bottom: 20px; }
+
+.formulario-incidencia label > span:first-child,
+.formulario-incidencia legend {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--tenue);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.formulario-incidencia input:not([type='radio']),
+.formulario-incidencia textarea {
+  width: 100%;
+  padding: 6px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--linea);
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  resize: vertical;
+  transition: border-color 0.15s;
+}
+
+.formulario-incidencia input:focus,
+.formulario-incidencia textarea:focus {
+  outline: none;
+  border-bottom-color: var(--ocre);
+}
+
+/* Prioridad: tres "fichas" de color */
+.prioridad { display: flex; gap: 8px; margin-bottom: 20px; border: 0; }
+.prioridad legend { width: 100%; }
+
+.pill { --c: var(--teal); cursor: pointer; }
+.pill.media { --c: var(--ocre); }
+.pill.alta { --c: var(--oxido); }
+
+.pill input { position: absolute; opacity: 0; pointer-events: none; }
+
+.pill span {
+  display: inline-block;
+  padding: 4px 14px;
+  border: 1px solid var(--c);
+  color: var(--c);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: background 0.15s, color 0.15s;
+}
+
+.pill:hover span { background: color-mix(in srgb, var(--c) 15%, transparent); }
+.pill input:checked + span { background: var(--c); color: var(--fondo); }
+.pill input:focus-visible + span { outline: 1px dashed var(--texto); outline-offset: 2px; }
+
+.enviar {
+  padding: 10px 26px;
+  border: 0;
+  background: var(--oxido);
+  color: var(--texto);
+  font: inherit;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.enviar:hover { background: #c95a3f; }
+.enviar:disabled { opacity: 0.6; cursor: wait; }
+
+.formulario-incidencia .exito,
+.formulario-incidencia .error { margin-top: 16px; font-style: italic; }
+.formulario-incidencia .exito { color: #8fc2b6; }

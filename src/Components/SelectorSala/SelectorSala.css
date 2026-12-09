@@ -1,4 +1,54 @@
-.selector-sala ul { list-style: none; }
-.selector-sala li { margin: 4px 0; }
-.selector-sala button { width: 100%; text-align: left; padding: 6px; cursor: pointer; }
-.selector-sala button.activa { background: #ddd; }
+.selector-sala { margin-bottom: 36px; }
+
+.selector-sala ol {
+  list-style: none;
+  counter-reset: sala;
+}
+
+.selector-sala li { counter-increment: sala; }
+
+.selector-sala button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: none;
+  color: var(--texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.selector-sala button::before {
+  content: counter(sala) '.';
+  min-width: 1.6em;
+  color: var(--ocre);
+}
+
+.selector-sala .nombre {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.selector-sala .meta {
+  color: var(--tenue);
+  font-size: 0.9em;
+  font-style: italic;
+}
+
+.selector-sala button:hover,
+.selector-sala button:focus-visible {
+  outline: none;
+  background: rgba(212, 154, 72, 0.08);
+  transform: translateX(4px);
+}
+
+.selector-sala button.activa {
+  border-left-color: var(--oxido);
+  background: rgba(180, 71, 46, 0.14);
+}

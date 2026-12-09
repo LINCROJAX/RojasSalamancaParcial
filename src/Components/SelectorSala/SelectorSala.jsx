@@ -6,14 +6,14 @@ import './SelectorSala.css'
 const SelectorSala = ({ salaSeleccionada, onSeleccionar }) => {
   const { salas, cargando, error } = useSalas()
 
-  if (cargando) return <p>Cargando salas...</p>
+  if (cargando) return <p className="estado">Cargando salas...</p>
   if (error) return <p className="error">Error: {error}</p>
-  if (salas.length === 0) return <p>No hay salas registradas en salas_computo.</p>
+  if (salas.length === 0) return <p className="estado">No hay salas registradas en salas_computo.</p>
 
   return (
-    <div className="selector-sala">
-      <h2>1. Selecciona la sala</h2>
-      <ul>
+    <section className="selector-sala aparecer">
+      <h2>I. ¿Dónde ocurrió?</h2>
+      <ol>
         {salas.map((sala) => (
           <li key={sala.id}>
             <button
@@ -21,12 +21,15 @@ const SelectorSala = ({ salaSeleccionada, onSeleccionar }) => {
               className={salaSeleccionada?.id === sala.id ? 'activa' : ''}
               onClick={() => onSeleccionar(sala)}
             >
-              <strong>{sala.nombreSala}</strong> — Bloque {sala.bloque} — {sala.equiposActivos} equipos activos
+              <span className="nombre">{sala.nombreSala}</span>
+              <span className="meta">
+                Bloque {sala.bloque} · {sala.equiposActivos} equipos activos
+              </span>
             </button>
           </li>
         ))}
-      </ul>
-    </div>
+      </ol>
+    </section>
   )
 }
 

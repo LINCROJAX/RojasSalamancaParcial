@@ -8,7 +8,10 @@ const ReporteIncidencias = () => {
 
   return (
     <main className="app">
-      <h1>Reporte de incidencias - Salas de cómputo</h1>
+      <header>
+        <h1>Reporte de incidencias</h1>
+        <p className="subtitulo">Salas de cómputo — algo dejó de funcionar. Cuéntanos qué.</p>
+      </header>
       <SelectorSala salaSeleccionada={sala} onSeleccionar={setSala} />
       {sala && <FormularioIncidencia key={sala.id} sala={sala} />}
     </main>
