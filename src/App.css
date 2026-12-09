@@ -9,7 +9,8 @@
   --oxido: #b4472e;
   --teal: #4f8a83;
   --linea: rgba(221, 212, 191, 0.16);
-  --serif: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --serif: 'Crimson Pro', 'Palatino Linotype', Georgia, serif;
+  --titulo: 'Cormorant Garamond', 'Palatino Linotype', Georgia, serif;
   color-scheme: dark;
 }
 
@@ -17,7 +18,7 @@ body {
   min-height: 100vh;
   color: var(--texto);
   font-family: var(--serif);
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.55;
   background:
     radial-gradient(ellipse at 12% 8%, rgba(79, 138, 131, 0.38), transparent 55%),
@@ -47,9 +48,10 @@ body::before {
 .app header { margin-bottom: 40px; }
 
 .app h1 {
-  font-size: clamp(1.6rem, 5vw, 2.3rem);
-  font-weight: 400;
-  letter-spacing: 0.14em;
+  font-family: var(--titulo);
+  font-size: clamp(2rem, 6vw, 2.9rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   line-height: 1.15;
 }
@@ -63,10 +65,11 @@ body::before {
 }
 
 .app h2 {
+  font-family: var(--titulo);
+  font-weight: 600;
   margin-bottom: 14px;
-  font-size: 0.8rem;
-  font-weight: 400;
-  letter-spacing: 0.25em;
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--ocre);
 }

@@ -67,6 +67,8 @@
   background: var(--oxido);
   color: var(--texto);
   font: inherit;
+  font-family: var(--titulo);
+  font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   cursor: pointer;
