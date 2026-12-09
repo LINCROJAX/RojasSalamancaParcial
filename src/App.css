@@ -21,25 +21,38 @@ body {
   font-size: 19px;
   line-height: 1.55;
   background:
-    radial-gradient(ellipse at 12% 8%, rgba(79, 138, 131, 0.38), transparent 55%),
-    radial-gradient(ellipse at 88% 85%, rgba(180, 71, 46, 0.28), transparent 55%),
-    radial-gradient(ellipse at 75% 15%, rgba(212, 154, 72, 0.14), transparent 45%),
-    var(--fondo);
+    /* luz suave que cae desde arriba */
+    radial-gradient(120% 70% at 50% -15%, rgba(79, 138, 131, 0.26), transparent 65%),
+    /* calidez muy tenue en las esquinas inferiores */
+    radial-gradient(60% 55% at 100% 100%, rgba(180, 71, 46, 0.16), transparent 70%),
+    radial-gradient(55% 50% at 0% 100%, rgba(212, 154, 72, 0.07), transparent 70%),
+    /* base profunda */
+    linear-gradient(165deg, #172023 0%, #10161a 55%, #0b0f12 100%);
   background-attachment: fixed;
 }
 
-/* Grano de papel muy sutil (SVG en línea, sin peticiones extra) */
-body::before {
+/* Grano de lienzo muy sutil (SVG en línea, sin peticiones extra) */
+body::before,
+body::after {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: 0.07;
+}
+
+body::before {
+  opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Viñeta: oscurece los bordes y centra la mirada en el contenido */
+body::after {
+  background: radial-gradient(ellipse 85% 75% at 50% 40%, transparent 50%, rgba(0, 0, 0, 0.55) 100%);
 }
 
 .app {
   position: relative;
+  z-index: 1;
   max-width: 640px;
   margin: 0 auto;
   padding: 56px 20px 80px;
